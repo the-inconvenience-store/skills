@@ -16,7 +16,7 @@ Identify what will be checked: the actual code revision under review (identify a
 
 ## 3. Execute and capture
 
-Run the recorded command with its tool version and configuration. Isolate checker-generated files and scratch inputs outside the project tree. Capture the command, tool output, exit status, actual bounds and assumptions, reachability evidence, and any counterexample. Inspect which properties the checker completed; a timeout, unsupported check, or early exit cannot establish properties that were not checked.
+Run the recorded command, or the checker selected in step 1 if there is no matching record. Capture the exact command, tool version, configuration, output, exit status, actual bounds and assumptions, reachability evidence, and any counterexample. Isolate checker-generated files and scratch inputs outside the project tree. Inspect which properties the checker completed; a timeout, unsupported check, or early exit cannot establish properties that were not checked.
 
 For a counterexample, tell the sequence in the code's or design's words. For a code claim, replay it against the real implementation one step at a time. Include a cheap reproduction if feasible, and distinguish an impossible step (verification drift) from an unconfirmed step (replay gap). Preserve a liveness loop when one is part of the counterexample.
 

@@ -34,6 +34,10 @@ Create records a reusable check and proves that a deliberate break makes the nam
 
 ## Common questions
 
+**Which TLA+ checker does it use?**
+
+Prefer [Everystate](https://github.com/mattzcarey/everystate) for local TLA+ checks. Fall back to [TLC](https://github.com/tlaplus/tlaplus) if Everystate is unavailable or cannot complete the check. A completed Everystate check does not need a TLC rerun. Existing project checks still run their recorded command.
+
 **Does a passing TLA+ model prove my implementation is right?**
 
 No. TLC explores the model under its configuration. A source correspondence review can show where the model applies, and a real-code replay can establish whether a reported schedule is possible in the implementation. If the claim is about what the actual code does for every input in a domain, use a code verifier that can analyze that code.
