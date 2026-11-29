@@ -27,3 +27,5 @@ You invoke this by typing `/show-me-your-work`; it does not run on its own. Use 
 ## Where it fits
 
 Use it during a run when the decision trail matters. [Why](https://aihero.dev/skills-why) reconstructs rationale after the fact; [handoff](https://aihero.dev/skills-handoff) prepares another agent to continue. [Ask Inconvenient](https://aihero.dev/skills-ask-inconvenient) helps choose.
+
+Adapted from [pstack Show Me Your Work](https://github.com/cursor/plugins/blob/b1fbf4b60ac6813b4583ccc356850dafcf492665/pstack/skills/show-me-your-work/SKILL.md). See the [license](https://github.com/the-inconvenience-store/skills/blob/main/skills/show-me-your-work/LICENSE).

@@ -14,5 +14,3 @@ Reconstruct the current state of the user's recent work before they resume. Stay
 4. **Return the brief.** Lead with where things stand. List each relevant thread with its current status and evidence link or local session reference. Name unresolved decisions, blockers, and failed approaches that would matter on resumption. End with the single most useful next move, without taking it. Stop when the user can resume without rediscovering the same context.
 
 This is cross-chat discovery. For what changed in this chat, recommend `/ketchup`; to package already known context for another agent, recommend `/handoff`.
-
-Adapted from [pstack recall](https://github.com/cursor/plugins/blob/b1fbf4b60ac6813b4583ccc356850dafcf492665/pstack/skills/recall/SKILL.md). See [LICENSE](LICENSE).

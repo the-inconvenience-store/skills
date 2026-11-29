@@ -17,5 +17,3 @@ Keep one **decision trail** while work already authorized by the user is underwa
 
    Pass each value as one quoted argument. The helper adds a UTC timestamp and keeps each cell on one line. When a fresh session takes over an existing log, read its tail and append a `start` row that identifies the new session and the prior context. Correct a bad row by appending a superseding row, not rewriting history.
 3. **Hand it back.** Spot-check consequential rows against their evidence. Add a correction or a missing decision if needed. Return the path and flag any unverified results or decisions still needing the user. Stop when the reader can trace the important choices without reading the whole transcript.
-
-Adapted from [pstack show-me-your-work](https://github.com/cursor/plugins/blob/b1fbf4b60ac6813b4583ccc356850dafcf492665/pstack/skills/show-me-your-work/SKILL.md). See [LICENSE](LICENSE).
