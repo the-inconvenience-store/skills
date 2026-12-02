@@ -63,6 +63,11 @@
       "upstream": "skills/in-progress/software-factory",
       "local": "in-progress/software-factory",
       "reason": "Adopted upstream draft"
+    },
+    {
+      "upstream": "skills/in-progress/perfect-docs",
+      "local": "in-progress/perfect-docs",
+      "reason": "Adopted upstream draft for review"
     }
   ],
   "ignored_upstream_skills": [

@@ -218,7 +218,7 @@ Skills for daily code work.
 - **[engineering-principles](./skills/engineering-principles/SKILL.md)**: Selective vocabulary for 25 recurring engineering decisions. Workflows proactively scan its trigger index and load only the matched leaves; user-named principles receive extra emphasis rather than enabling selection.
 - **[verify](./skills/verify/SKILL.md)**: Create, run, or maintain portable project instructions for proving behavior through the real UI, CLI, service, mobile app, or public library interface.
 - **[formal-verify](./skills/formal-verify/SKILL.md)**: Create, run, or maintain a project-local check of a named property, using a state model, an implementation verifier, or a proof as the claim requires.
-- **[statechart](./skills/statechart/SKILL.md)**: Check a TLA+ model with TLC and generate a readable Mermaid statechart, with counterexample paths and Pele SVG rendering on request.
+- **[statechart](./skills/statechart/SKILL.md)**: Check a TLA+ model with TLC and generate a readable Mermaid statechart with counterexample paths, or chart a Lean 4 proof as a lemma graph and proof tree that flags gaps and axioms, with Pele SVG rendering on request.
 - **[code-review](./skills/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
 - **[how](./skills/how/SKILL.md)**: Trace how a subsystem works today and where its responsibilities live.
 - **[why](./skills/why/SKILL.md)**: Explain a decision from the historical record, separating documented rationale from inference.

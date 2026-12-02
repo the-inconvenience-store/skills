@@ -38,4 +38,4 @@ Report the exact command, the observed result, and evidence locations. Preserve 
 
 Create and Maintain edit only the verification artifact and the models, harnesses, or helpers it owns. A product bug is a finding, not a reason to redefine the property or change product code during formal verification.
 
-If the user requests a chart for a checked transition model, call the Skill tool with `statechart`. Pass the exact model and configuration used for the check, the checked revision, and the raw checker evidence. The chart is a view of that check, not another proof or a condition for a verdict.
+If the user requests a chart for a checked transition model or a Lean 4 proof, call the Skill tool with `statechart`. Pass the exact model and configuration, or the exact Lean file and theorem, used for the check, the checked revision, and the raw checker evidence. The chart is a view of that check, not another proof or a condition for a verdict.
