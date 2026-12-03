@@ -37,6 +37,14 @@ Extend an existing case or table when it owns the same contract. Another layer e
 
 Test at the agreed seam using production paths. If proof requires a test-only export, getter, flag, or wrapper, reconsider the seam first.
 
+### Property-based tests (optional)
+
+Choose generated inputs only when an observable invariant at the agreed seam can catch a plausible regression that a small table of examples would miss. Round trips, idempotency, and ordering invariants are good candidates. Name the invariant independently of the implementation. A passing run covers the inputs exercised, not every possible input.
+
+Keep the default run fast and replayable: bound the case count and input size, prefer a fast in-process seam over repeated database or network calls, and save a minimized failing input or the seed needed to replay it. Keep discovered regressions in the default run.
+
+Run longer exploration separately with a time budget. For native Go fuzz tests, keep the seed and regression corpus small enough for routine `go test -race` runs. Use `-fuzz` with `-fuzztime` for a separate exploration run, and add `-race` to that run when investigating races.
+
 ## Anti-patterns
 
 - **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.

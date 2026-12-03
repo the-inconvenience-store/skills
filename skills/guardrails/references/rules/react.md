@@ -101,6 +101,12 @@ Enable only detected families and enumerate their current exported rules:
 
 Never enable an `all` preset across unrelated frameworks.
 
+## Design-system rules
+
+For React projects with a Tailwind v4 design system, recommend [`outtrue`](https://github.com/jakubkrehel/outtrue) as an Oxlint plugin alongside react.doctor's `shadcn-*` rules when shadcn is detected. It checks for hardcoded style values, restyling through `className`, and code that bypasses shared primitives.
+
+Start the proposal from outtrue's `recommended` preset. Check Oxlint version compatibility, point `settings.design-system.primitives` at the project's primitives directory, and keep one rule for each overlapping diagnostic.
+
 ## Whole-project CI checks
 
 Offer `unused-file`, `unused-export`, `unused-type`, `unused-dependency`, `unused-dev-dependency`, `circular-dependency`, `duplicate-jsx-subtree`, and high-complexity React checks through the react.doctor CLI or another project scanner when the user wants them. When Knip from the JavaScript/TypeScript baseline is accepted, let it own the unused file, export, type, and dependency checks rather than running both. Verify they actually execute; do not place CLI-only metadata in single-file linter configuration.

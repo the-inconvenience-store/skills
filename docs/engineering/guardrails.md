@@ -20,6 +20,8 @@ For JavaScript, TypeScript, React, and Go, the skill carries curated rule baseli
 
 For TypeScript, it also recommends [Landmines](https://github.com/interfere-inc/landmines) (`@interfere/landmines`), an Oxlint plugin package targeting misleading tests, fixed sleeps, and flake masking. The proposal selects applicable rules rather than silently adopting the package's broader style and structure policies, and makes adding Oxlint explicit when the project does not already use it.
 
+For React projects with a Tailwind v4 design system, the skill recommends [outtrue](https://github.com/jakubkrehel/outtrue) for Oxlint alongside shadcn lint rules where applicable. It catches hardcoded style values and checks that components reuse shared primitives without restyling them.
+
 For Ruby, C#, Rust, and other ecosystems without a bundled baseline, the agent researches current maintained tools and exact rules, then builds the equivalent proposal instead of skipping the language.
 
 For a new React application, it also offers a Bulletproof React-inspired standards package (feature boundaries, import direction, state and API conventions, and testing posture) as an explicit choice rather than an assumed architecture.

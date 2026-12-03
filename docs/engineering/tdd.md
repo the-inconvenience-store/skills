@@ -46,6 +46,8 @@ Two rules keep the tests honest. A good test reads like a specification ("user c
 
 Each new test has a **proof obligation**: a contract, a plausible regression, and a gap in existing coverage. Repeated proof belongs in the existing owner case or table unless another boundary introduces a distinct risk. Red means the test actually failed on that missing or broken behaviour, not merely on setup. Fixtures provide inputs and external responses; the production path must produce the outcome being asserted.
 
+Property-based tests are optional. The agent uses generated inputs when a contract such as round-trip fidelity or idempotency could break in ways a small table of examples would miss. Default runs stay bounded, and failures can be replayed. In Go, seed and regression cases still run under `go test -race`; longer fuzzing runs separately on a time budget. A passing run is test evidence, not a [formal proof](https://aihero.dev/skills-formal-verify).
+
 Mocks belong at system boundaries, such as external APIs, time or randomness, not around your own modules. Refactoring is outside the red-green loop and belongs to [code-review](https://aihero.dev/skills-code-review).
 
 ## Common questions
