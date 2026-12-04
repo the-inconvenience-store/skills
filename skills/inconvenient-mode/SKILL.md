@@ -41,6 +41,12 @@ When a user-only workflow is the requested next step, tell the user which comman
 
 Keep coupled work inline. When directly delegating independent work, start the brief with the absolute path to [worker.md](worker.md), then give the goal, scope, permitted writes, and required evidence. Use the harness's available agents. Check the combined result before relying on it.
 
+## Choose verification evidence
+
+- **TDD drives a fix or feature.** In the Bug fix or Feature playbook, use a focused test at the agreed public seam when a few examples cover the risk. Get red before editing production, then pass the same test.
+- **Oracles cover combinations.** If a change risks breaking behavior across inputs or sequences, such as retries or ordering, recommend `/oracles` before editing production if the user has it installed. The oracle can be the red test in TDD; do not duplicate it. For a refactor, run the same model and histories before and after. Use oracle review to challenge an existing check, not as a routine PR gate. `/oracles` is user-invoked; ask the user to run it rather than calling it here.
+- **Formal verification checks a stated scope.** When the claim needs every reachable state, ordering, or input in scope, use `formal-verify` for the named property. Check the model during design when possible, and run existing checks that apply to the change. A model verdict does not establish that real code behaves the same way.
+
 ## Hand back the result
 
 Lead with the answer or the change. For implementation, name the check and what it showed. For an investigation, cite the evidence and separate inference from observation. Say what could not be established and name only decisions or actions the user actually owns.

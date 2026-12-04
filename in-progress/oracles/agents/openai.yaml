@@ -1,0 +1,5 @@
+interface:
+  display_name: "Oracles"
+  short_description: "Test behavior with independent models and mutation checks"
+policy:
+  allow_implicit_invocation: false

@@ -9,3 +9,4 @@ Skills that are still being developed. They're not ready to ship, so expect roug
 - **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs, the services it plugs into, the brakes that keep it safe, and dated surveys for choosing each service. User-invoked.
 - **[clean-copy](./clean-copy/SKILL.md)**: Cut interface copy that should not exist, preserving necessary consequences, scope facts, empty-state guidance, and units. Model-invoked.
 - **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact, concepts in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links and redirects. Model-invoked.
+- **[oracles](./oracles/SKILL.md)**: Check TypeScript and Go behavior against independent models, then use mutation testing to find faults the checks miss. User-invoked.
