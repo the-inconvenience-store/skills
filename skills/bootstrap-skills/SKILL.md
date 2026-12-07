@@ -30,15 +30,15 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - `.beads/`: a sign that the repo uses the Beads (`bd`) issue tracker
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html): look for areas with distinct domain models, where terminology or business rules differ. Use existing domain docs and code as evidence. A monorepo can share one language, and a single package can span several contexts. Package and workspace layout does not decide.
 
-**Done when:** the tracker evidence, existing agent guidance, domain layout, prior setup output, triage availability, and monorepo shape are all accounted for.
+**Done when:** the tracker evidence, existing agent guidance, domain layout and evidence of bounded contexts, prior setup output, and triage availability are all accounted for.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the question entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when exploration didn't find multiple bounded contexts).
 
 **Section A: Issue tracker.**
 
@@ -66,9 +66,9 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Then check which of the agreed label strings the tracker actually has (on GitHub, `gh label list`). `docs/agents/triage-labels.md` is only a mapping; writing it does not create anything. Name the missing ones and ask whether to create them, since that writes to the shared tracker. Step 4 does the creating.
 
-**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
+**Section C: Domain docs.** Recommend **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root) by default. Include it in the draft without a separate question.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found multiple bounded contexts. Then confirm which layout they want.
 
 **Done when:** the issue tracker, applicable triage vocabulary, and domain-doc layout are each confirmed by the user or settled by the stated repository default.
 
@@ -118,6 +118,8 @@ The block:
 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
+
+For GitLab, add this sentence to the `### Issue tracker` summary in the draft shown in step 3: "Write merge request (MR) descriptions with the `pr` skill."
 
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 

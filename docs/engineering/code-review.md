@@ -12,13 +12,13 @@ npx skills update code-review
 
 ## What it does
 
-`code-review` reviews the diff between `HEAD` and a fixed point you supply (a commit, branch, tag, or merge-base) along two separate axes: **Standards** (does the code follow this repo's documented conventions?) and **Spec** (does it implement what the originating issue or spec asked for?). It runs each axis as its own parallel sub-agent and reports them side by side. It never merges or re-ranks the two sets of findings. Keeping them separate is the whole point, because a change can pass one axis and fail the other, and a single blended verdict lets one mask the other.
+`code-review` compares your working tree with the merge base of a fixed point you supply. Two parallel subagents read the same captured changes: **Standards** checks the repo's conventions, and **Spec** checks the originating issue or spec. Their findings stay separate because a change can pass one axis and fail the other.
 
 ## When to reach for it
 
 Type `/code-review`, or the agent reaches for it automatically when you ask to review a branch, a PR, work-in-progress changes, or anything "since X".
 
-Reach for it when there is a committed diff to judge against a known-good point. Supply that fixed point explicitly; the skill asks rather than guessing if you omit it.
+Reach for it when you have changes to judge against a known point, even if you have not committed them. Supply the fixed point explicitly; the skill asks rather than guessing if you omit it.
 
 | Your situation | Reach for |
 | --- | --- |
@@ -29,9 +29,9 @@ Reach for it when there is a committed diff to judge against a known-good point.
 
 ## Prerequisites
 
-Start with a committed change and a fixed point that resolves. Staged and working-tree changes are outside the review.
+Start with a fixed point that resolves and a non-empty change. An untracked-only change qualifies if Git does not ignore those files.
 
-The **Spec** axis looks first for issue references in commit messages, then a path you supply, then a matching spec under `docs/`, `specs/`, or `.scratch/`. Issue fetching uses the tracker doc configured by [bootstrap-skills](https://aihero.dev/skills-bootstrap-skills); a local spec path does not need tracker access. If nothing turns up, it asks where the spec is. If there is none, it skips the Spec sub-agent and says so.
+The **Spec** axis starts with a ticket or spec you supply, then looks for issue references in commit messages or a matching spec under `docs/`, `specs/`, or `.scratch/`. Issue fetching uses the tracker configured by [bootstrap-skills](https://aihero.dev/skills-bootstrap-skills); a local spec path does not need tracker access. If nothing turns up, the agent asks where the spec is. If there is none, it skips the Spec subagent and says so.
 
 The **Standards** axis needs no standards document to exist: it always carries a Fowler smell baseline and selects [engineering principles](https://aihero.dev/skills-engineering-principles) for the decisions exposed by the diff. Selection reuses guidance already available in context; the reviewer receives relevant constraints, rationale, and reference pointers rather than the whole principle index.
 
@@ -73,7 +73,7 @@ Because fixes create new surface, and because the judgement-call half of the Sta
 
 **Does it review my uncommitted work?**
 
-No. It diffs `<fixed-point>...HEAD`, three-dot, which is measured from the merge-base and excludes staged and working-tree changes. If `implement` has not made an interim commit, the work about to be committed is invisible to the review. Commit first, then review, then amend or add a fixup.
+Yes. It reviews the net effect of commits, staged and unstaged edits, and non-ignored new files. Unrelated local edits can show up in that scope too. If you want them left out, tell the reviewer what to exclude; no commit or stash is required.
 
 ## It's working if
 

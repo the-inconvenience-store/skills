@@ -34,6 +34,7 @@ For the same task in the same harness and directory, continuing or using the har
 ## What the document carries
 
 - **The live thread**: what's in flight and why, in the conversation's own terms, minus anything already written down elsewhere.
+- **A dated snapshot**: the creation time includes a time zone, and the document flags branch, pull request, or issue state for the next agent to recheck at the source.
 - **Suggested skills**: a pointer to the skills the next agent should reach for to continue.
 - **References, not copies**: links and paths to the specs, plans, ADRs, issues, and diffs that hold the settled detail.
 - **Redacted secrets**: API keys, passwords, and PII stripped before the document is written.
@@ -64,7 +65,7 @@ Analogous, not identical, and `/branch` isn't a shipped skill here; `/handoff` i
 Ask whether it's true next month. `CLAUDE.md` is standing context about the project, loaded into every session whether it's relevant or not. A handoff is about one piece of work in flight and is dead once that work lands. Facts that keep getting re-explained are a `CLAUDE.md` problem; a half-finished task is a handoff.
 
 **It captures the what, not the why.**
-A fair and repeated criticism. Two things help. Pass the argument (tell it what the next session is for) so the reasoning that bears on *that* is kept rather than flattened. And watch for confident claims the session never actually verified: "X isn't built", "Y is done". The next agent treats the document as a contract and will not re-check it, so a belief written as a fact becomes a false premise for everything that follows. Read the document before you hand it over, and downgrade anything you only assumed.
+A fair and repeated criticism. Tell the skill what the next session is for so it keeps the reasoning relevant to that work. Before passing the file on, distinguish assumptions from verified observations. Even a verified observation can go stale: the next agent should recheck anything flagged as volatile before acting on it.
 
 **Why is it a skill rather than a slash command?**
 Both work; they suit different situations. As a skill it ships and updates through the same install path as everything else here, which is what makes it shareable; the constraint that the agent won't fire it itself is set by its frontmatter rather than by the mechanism.

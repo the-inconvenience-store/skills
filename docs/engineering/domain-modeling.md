@@ -37,6 +37,8 @@ Use it in the project workspace where the model belongs. Nothing needs to exist 
 - Resolved terms go into root `GLOSSARY.md`, or the per-context glossary named by a root `GLOSSARY-MAP.md`.
 - Decisions go into `docs/adr/NNNN-slug.md`, with sequential numbering. In a multi-context repo, context-specific decisions can live under that context's `docs/adr/`; system-wide ones stay at the root.
 
+A [bounded context](https://martinfowler.com/bliki/BoundedContext.html) is an area where one domain model and its language hold together. A monorepo can share one language, and one package can contain several models. Put terms in separate glossaries only where their domain meanings or business rules diverge enough to need separate models, not because the code lives in separate packages.
+
 ## Glossary vs. ADR
 
 Two artifacts, two different bars:
@@ -48,14 +50,14 @@ The move that makes it click: when you state how something works, the skill cros
 
 ## Pulled out on purpose
 
-`domain-modeling` is the **single source of truth** for building the project's ubiquitous language, split out as its own model-invoked skill so any other skill can reach it. [grill-with-docs](https://aihero.dev/skills-grill-with-docs) leans on it to record terms and decisions as a grilling session runs, [triage](https://aihero.dev/skills-triage) uses it to keep tickets in the project's own words, and [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) reaches for it while it works.
+`domain-modeling` is the **single source of truth** for building the project's ubiquitous language, split out as its own model-invoked skill so any other skill can reach it. [grill-with-docs](https://aihero.dev/skills-grill-with-docs) leans on it to record terms and decisions as a grilling session runs, [triage](https://aihero.dev/skills-triage) uses it to keep tickets in the project's own words, and [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) loads it before discussing the candidate you pick so its ADR criteria apply from the first decision.
 
 Keeping it standalone means you can also reach for it directly, as a **reference** for how to sharpen a model, without committing to the steps any of those skills mandate. The language lives in one place, and everything that needs it points there.
 
 ## Common questions
 
 **My `GLOSSARY.md` is 500 lines. 1,000. 3,000. What do I do?**
-The size is a symptom, not the disease: the file has absorbed implementation detail and decisions that were never glossary material. The fix is a direct instruction: `/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`. Run it against a bloated file and most of it goes. Only reach for a `GLOSSARY-MAP.md` split once the file is genuinely lean and still covers two domains that a reader would not want to hold at once; splitting a bloated file just gives you several bloated files. The skill's guidance here is not yet strong enough to prevent the growth in the first place, and the issue tracking that is still open.
+First check whether it has absorbed implementation details and decisions that were never glossary material. Ask `/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`. If the remaining terms belong to distinct bounded contexts, a `GLOSSARY-MAP.md` can point readers to the right glossary. Length alone isn't a reason to split.
 
 **Why is it `GLOSSARY.md` and not `CONTEXT.md`? It used to be `CONTEXT.md`.**
 The name makes the boundary explicit: it is a glossary and nothing else, whereas everything an agent reads is [context](https://www.aihero.dev/ai-coding-dictionary/context). If your repo still has `CONTEXT.md` or `CONTEXT-MAP.md`, re-run [bootstrap-skills](https://aihero.dev/skills-bootstrap-skills): it offers to `git mv` them to their `GLOSSARY` names and update `docs/agents/domain.md`. Consumers look for the new names, so leaving the old files in place loses that shared vocabulary.

@@ -3,7 +3,7 @@ name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the net changes from the selected merge base to the working tree, including non-ignored new files:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -18,17 +18,19 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Resolve `<fixed-point>` and `HEAD` to commit IDs, then record their merge base. Stop before dispatch if the fixed point or merge base does not resolve.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+From the repository root, capture one patch outside the checkout: `git diff --no-ext-diff --no-textconv --binary <merge-base> --` for tracked changes, then append patches for the paths from `git ls-files --others --exclude-standard -z`. For each path, run `git diff --no-index --no-ext-diff --no-textconv --binary -- /dev/null "$path"`; status 1 means differences, not failure. Keep the path list NUL-delimited when reading it. Record commits with `git log <fixed-point-commit>..<head-commit> --oneline`.
+
+Stop if capture fails or the combined patch is empty; new-file-only work is reviewable. Confirm any requested path exclusions and apply them to both tracked and untracked inputs. If edits outside the review scope cannot be separated by path, capture from an isolated checkout containing only the requested work. Never stash or edit the user's checkout to narrow a review. If the source changes during capture, recapture before dispatch. Both axes review the same captured patch, not newer edits.
 
 ### 2. Identify the spec source
 
 Look for the originating spec, in this order:
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.); fetch via the workflow in the tracker doc.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+1. A ticket or spec supplied for the review; read both if the ticket links to a spec. Use the ticket to limit the review to this slice.
+2. Issue references in the commit messages (`#123`, `Closes #45`, `!67`, etc.); fetch via the workflow in the tracker doc.
+3. A matching spec under `docs/`, `specs/`, or `.scratch/`.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
 ### 3. Identify the standards sources
@@ -65,22 +67,22 @@ Exactly two sub-agents run, and neither delegates further. Both briefs below end
 
 **Standards sub-agent prompt** should include:
 
-- The full diff command and commit list.
+- The captured patch path, pinned merge base and HEAD, and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - The selected engineering-principle constraints, their rationale, reference pointers, and the concrete trigger each one matched. Omit every untriggered principle.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) any baseline smell you spot: name it and quote the hunk; and (c) any selected engineering principle the diff violates: name the triggered principle and the concrete decision at issue. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but smells and principles are judgement calls, and a documented repo standard overrides both. Skip anything tooling enforces. Under 400 words. Perform this review yourself: do not call the Skill tool with `code-review` and do not spawn further agents."
 
 **Spec sub-agent prompt** should include:
 
-- The diff command and commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words. Perform this review yourself: do not call the Skill tool with `code-review` and do not spawn further agents."
+- The same captured patch path, pinned merge base and HEAD, and commit list.
+- The ticket and its linked spec when both exist, or the sole scope source. Mark the ticket's acceptance criteria as the boundary for a ticket review and the linked spec as constraints, not a list of other work to review.
+- The brief: "Report, within the stated scope, (a) missing or partial requirements, (b) behaviour that was not asked for, and (c) incorrect implementation of a requirement. Cite the ticket criterion or spec line for each finding. Under 400 words. Perform this review yourself: do not call the Skill tool with `code-review` and do not spawn further agents."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 ### 5. Check the safety assumption when the change has material blast radius
 
-For a change that could break a downstream consumer, shared state, or durable data, call the Skill tool with `blast-radius`. Supply the exact diff and reviewed revision from step 1. Run this in the review lead, without spawning another review axis. Standards and Spec findings still stand on their own evidence; textual findings do not need a runtime reproduction.
+For a change that could break a downstream consumer, shared state, or durable data, call the Skill tool with `blast-radius`. Supply the exact captured patch, pinned merge base and HEAD, including any uncommitted changes represented by the patch. Run this in the review lead, without spawning another review axis. Textual findings do not need a runtime reproduction.
 
 ### 6. Aggregate
 

@@ -56,7 +56,7 @@ Every ticket carries a `wayfinder:<type>` label. **HITL** means a live human exc
 | Type | Mode | What it resolves |
 | --- | --- | --- |
 | `grilling` | HITL | A question settled through [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) |
-| `prototype` | HITL | A question about look or behavior that needs a concrete [prototype](https://aihero.dev/skills-prototype) to react to |
+| `prototype` | HITL | A question about look or behavior; [prototype](https://aihero.dev/skills-prototype) supplies the matching branch guidance, and the ticket links to the artifact you judged |
 | `research` | AFK | An outside fact, investigated by a [research](https://aihero.dev/skills-research) subagent on a `research/<name>` branch, linked from the ticket |
 | `task` | Either | Manual work that unblocks a decision, such as provisioning access or moving data so its shape can be inspected |
 

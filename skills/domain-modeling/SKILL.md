@@ -9,7 +9,9 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html): an area in which one domain model and its language are consistent. A monorepo can share one language, and a single package can span several contexts. Treat differences in domain meaning or business rules as evidence, not package or workspace layout.
+
+For one context, use the root glossary:
 
 ```
 /
@@ -21,7 +23,7 @@ Most repos have a single context:
 └── src/
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+Only suggest a root `GLOSSARY-MAP.md` when there are distinct bounded contexts that need their own glossaries. If the map exists, follow it to the glossaries relevant to the discussion:
 
 ```
 /

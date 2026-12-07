@@ -35,11 +35,13 @@ Install [engineering-principles](https://aihero.dev/skills-engineering-principle
 
 ## Rounds and the frontier
 
-The frontier is the set of questions that can be answered now without guessing at an unsettled prerequisite. The skill asks that whole set in one numbered round, separates each question visually, and gives each a recommended answer, worded so that "yes" accepts it. Questions blocked by another answer wait for the next round.
+The frontier is the set of questions that can be answered now without guessing at an unsettled prerequisite. Once the frontier is ready, the skill asks it in one numbered round. Each question has a recommended answer worded so that "yes" accepts it. Questions blocked by another answer wait for a later round.
 
 This keeps related work moving without flattening dependencies into a bulk questionnaire. The interview ends when the frontier is empty and every branch has been visited, then waits for you to confirm the shared understanding.
 
-Facts are the agent's job; decisions are yours. If the agent can see whether the legacy endpoint has callers, it looks that up. Whether to keep supporting those callers is a decision for you. Simple lookups stay inline; substantive independent research earns delegation when it can run usefully in parallel. Only questions that depend on that research wait. Each recommendation appears on its own line so you can answer a whole round by number.
+Facts are the agent's job; decisions are yours. If the agent can see whether the legacy endpoint has callers, it looks that up. Whether to keep supporting those callers is a decision for you. Simple lookups stay inline; substantive independent research earns delegation when it can run usefully in parallel.
+
+The agent waits for research that could change the next round, then recalculates the frontier and asks the full batch. It doesn't wait for unrelated work. That way you get a stable set of questions, not a partial round and a second batch when a finding comes in.
 
 The frontier is chosen by judgement, not computed from a graph. If two questions turn out to depend on each other, point that out so the affected branch can be reopened in the next round.
 
@@ -79,7 +81,7 @@ A real and unfixed rough edge, reported across [harnesses](https://www.aihero.de
 
 - Each numbered question has a recommendation, and "yes" accepts it.
 - No question requires another answer from the same round.
-- The agent looks up observable facts, while unrelated decisions keep moving.
+- The agent looks up observable facts and collects findings needed for the round before asking it, without waiting for unrelated work.
 - Recommendations reflect applicable engineering principles.
 - An empty frontier leads to a confirmation request, not immediate implementation.
 

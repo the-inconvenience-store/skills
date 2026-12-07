@@ -26,12 +26,12 @@ A [wayfinder](https://aihero.dev/skills-wayfinder) map can also send you here th
 
 ## Two branches
 
-The question decides the shape, and there are two shapes:
+The question decides the shape. Before designing or building, the agent reads the matching guide:
 
-- **"Does this logic / state model feel right?"**: a single self-contained HTML file, with no build or server. It has a labelled state panel, free-play buttons, and tabbed guided walkthroughs that reset to a known starting state. A non-developer can double-click it and explore the awkward cases in domain language. The logic stays in a pure module, separate from the page, so the validated model can lift into real code.
-- **"What should this look like?"**: several radically different UI variations on one route, switchable from a floating bottom bar and a `?variant=` URL parameter. They disagree about layout, information hierarchy, or primary affordance, not just colour. Prefer an existing page with its real data and surrounding UI so an empty canvas does not hide the design's problems.
+- **"Does this logic / state model feel right?"**: [LOGIC.md](https://github.com/the-inconvenience-store/skills/blob/main/skills/prototype/LOGIC.md) describes a self-contained HTML demo with a state panel, free play, and guided scenarios. A non-developer can open it and explore awkward cases in domain language.
+- **"What should this look like?"**: [UI.md](https://github.com/the-inconvenience-store/skills/blob/main/skills/prototype/UI.md) describes comparing structurally different variants on one route, preferably on an existing page with real data. A floating bar lets you switch between them, and `?variant=` lets you share a specific variant.
 
-Picking the wrong branch wastes the whole prototype, so the question comes first. Both branches surface the full relevant state. UI prototypes run from one command; logic demos open as a single HTML file. State stays in memory by default. If persistence itself is the question, use a clearly marked scratch database or local file rather than production state.
+Both branches surface the full relevant state and keep it in memory by default. If persistence itself is the question, the prototype uses a clearly marked scratch database or local file, not production state.
 
 ## Keep the prototype as a primary source
 

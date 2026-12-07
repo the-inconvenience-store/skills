@@ -36,7 +36,7 @@ The generated script requires bash. Stages that write GitHub secrets or variable
 
 Before writing the script, the skill reads the repository and shows you an ordered stage list to confirm. Every captured value has a source, a destination, and a secrecy classification. Unknown dashboard paths are checked or asked about, not invented.
 
-A **stage** is one focused task on one screen. The terminal clears between stages, so the instructions you still need must fit there. Progress shows how many stages remain, not an invented time estimate.
+A **stage** is one focused task on one screen. When output goes to a terminal, the wizard clears the screen between stages, so the instructions you still need must fit there. Progress shows how many stages remain, not an invented time estimate.
 
 | Value or action | Destination |
 | --- | --- |
@@ -46,6 +46,8 @@ A **stage** is one focused task on one screen. The terminal clears between stage
 | A pure action, such as flipping a switch | No stored value |
 
 The fixed [template](https://github.com/the-inconvenience-store/skills/blob/main/skills/wizard/template.sh) supplies URL opening, hidden secret entry, idempotent environment updates, confirmation gates and a closing summary. The agent authors stages rather than changing the shared library.
+
+Terminal styling is optional. If your terminal lacks a style, the wizard leaves it out and keeps running. If it cannot reset styling, it leaves styles off altogether. Piped output stays plain, with no styling or screen clearing.
 
 Static verification also traces every captured value to its agreed destination and checks that GitHub secret names match the workflow's actual references. The first end-to-end run is yours, because it opens browsers and waits for human input.
 

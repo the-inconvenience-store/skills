@@ -47,6 +47,8 @@ Native is the default on a real tracker, and the "Blocked by" body line is only 
 
 The edges live in the ticket regardless of medium; the medium only decides whether anything acts on them in parallel. `to-tickets` produces the artifact; how you run it (sequential by hand, or a parallel fleet) is up to you.
 
+Tickets also retain a route to their source spec when one exists. The blocker says what must land first; the spec tells a fresh implementer which decisions and test seams were already agreed.
+
 ## Vertical slices, not horizontal ones
 
 The whole skill turns on one distinction. A **horizontal** slice ships one layer of the change (all the schema, or all the API), and nothing works until every layer lands. A **vertical** slice, the tracer bullet, ships one narrow path through *every* layer at once, so it can be demoed the moment it's done.

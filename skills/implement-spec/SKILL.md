@@ -39,11 +39,13 @@ Delegate independently executable, substantive slices whose useful parallelism r
 
 7. If this changes the **frontier** of available tickets, start newly unblocked work, delegating tickets that meet the threshold and handling small coupled tickets inline.
 
-8. Once every ticket has merged, run typechecking and the full test suite on the integration branch, then call the Skill tool with `code-review`. Name the commit the integration branch was cut from as the fixed point: the review reads `git diff <fixed-point>...HEAD`, so commit anything outstanding first. Give every accepted Standards and Spec finding to one integration owner: fix small coupled findings inline, or use a single **implementer subagent** when the fixes meet the delegation threshold. Fix the findings, rerun affected checks, and commit; merge delegated work as in step 6. The review runs once: after the fix, rerun the focused checks for the fixed findings and move on.
+8. Once every ticket has merged, run typechecking and the full test suite on the integration branch. Commit any outstanding integration work to record the checked state before calling the Skill tool with `code-review`. Pass the commit the integration branch was cut from as the fixed point and the spec as review context. Give every accepted Standards and Spec finding to one integration owner: fix small coupled findings inline, or use a single **implementer subagent** when the fixes meet the delegation threshold. Fix the findings, rerun affected checks, and commit; merge delegated work as in step 6. After fixes, rerun only the focused checks, not the review.
 
 9. Call the Skill tool with `verify` on the integration branch. Prove the spec's changed behavior through its real user or consumer surface. `INCONCLUSIVE` is not completion: report the exact gap instead of substituting tests or compilation for the missing observation.
 
-10. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work.
+10. Close out according to whether a draft PR exists:
+    - **No PR:** Resolve each ticket the way the issue tracker closes work, then go to cleanup.
+    - **Draft PR:** Leave it in draft unless verification passed. On success, call the Skill tool with `pr` to write a final body describing the landed changes and observed evidence, preserving all closing references. Publish the verified integration tip to the PR's branch and save the final body. Mark it ready only after the final tip and body are on the PR. On a failed check or update, leave it as a draft and report the gap.
 
 11. Clean up all **implementer subagent** worktrees.
 

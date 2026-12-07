@@ -12,11 +12,24 @@ set -euo pipefail
 # Wizard library: delightful, consistent UX, identical across every wizard.
 # ──────────────────────────────────────────────────────────────────────────
 
-if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
-  BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
-  BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3)
-else
-  BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""
+_terminal_style() {
+  local sequence
+  if sequence=$(tput "$@" 2>/dev/null); then
+    printf '%s' "$sequence"
+  fi
+}
+
+BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""
+if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 &&
+   colors=$(tput colors 2>/dev/null) && [[ "$colors" -ge 8 ]]; then
+  RESET=$(_terminal_style sgr0)
+  if [[ -n "$RESET" ]]; then
+    BOLD=$(_terminal_style bold)
+    DIM=$(_terminal_style dim)
+    BLUE=$(_terminal_style setaf 4)
+    GREEN=$(_terminal_style setaf 2)
+    YELLOW=$(_terminal_style setaf 3)
+  fi
 fi
 
 # Author sets this at the top of the stages section.

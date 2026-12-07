@@ -51,7 +51,7 @@ Every lesson hangs off the **mission**. Without it, knowledge has nothing to att
 
 The word to think with is **storage strength** (long-term retention), as opposed to **fluency**, the in-the-moment recall that feels like mastery but isn't. `teach` deliberately builds the former through desirable difficulty: retrieval practice, spacing, and interleaving. Knowledge is taught first (where difficulty is the enemy), then skills are drilled through a tight feedback loop (where difficulty is the tool).
 
-Lessons give you one tangible win and cite a primary source worth reading yourself. References carry the compressed knowledge you will return to later. Shared components in `assets/` keep the lessons consistent without rebuilding the same quiz or stylesheet each time.
+Lessons give you one tangible win and cite a primary source worth reading yourself. Quick references such as glossaries live in `reference/`; they explain the material, while learning records capture what you've shown you understand and why it matters for the next lesson. Shared components in `assets/` keep the lessons consistent without rebuilding the same quiz or stylesheet each time.
 
 **Wisdom** needs real-world practice as well as lessons. For judgement questions, the skill attempts an answer and points you toward a reputable community where you can test it, unless you prefer not to join one.
 

@@ -46,7 +46,7 @@ It leads each with a recommended answer you can accept in a word, and skips what
 
 - **Issue tracker**: proposes Beads when it finds `.beads/`; otherwise it follows your `git remote`. For GitHub or GitLab without a matching remote, it asks for the URL, wires it up, and stops if `gh repo view` / `glab repo view` still cannot see the project.
 - **Triage labels**: asked only if the `triage` skill is installed, and then just: keep the default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`)? Say no only if your tracker already uses other names, so `triage` applies real ones instead of creating duplicates. Setup then checks which of the agreed strings your tracker actually has and offers to create the missing ones, since `triage-labels.md` is only a mapping and writing it creates nothing.
-- **Domain docs**: assumed single-context (one `GLOSSARY.md` + `docs/adr/` at the root), which fits almost every repo; it only raises a multi-context map when it spots monorepo signals. If it finds the legacy `CONTEXT.md` / `CONTEXT-MAP.md`, it offers to `git mv` them to their `GLOSSARY` names and rewrite those names in `docs/agents/domain.md`.
+- **Domain docs**: defaults to one root `GLOSSARY.md` and `docs/adr/`. Setup offers a `GLOSSARY-MAP.md` only when it finds multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), each with its own domain model and language. A monorepo can share one language, and a single package can span several contexts. If setup finds legacy `CONTEXT.md` or `CONTEXT-MAP.md` files, it offers to rename them and update `docs/agents/domain.md`.
 
 The output is inspectable repository guidance, not a global preferences store:
 
@@ -56,6 +56,8 @@ The output is inspectable repository guidance, not a global preferences store:
 | `docs/agents/domain.md` | Domain-doc layout and reading rules |
 | `docs/agents/triage-labels.md` | Label vocabulary, only when `triage` is installed |
 | One `## Agent skills` block in `CLAUDE.md` or `AGENTS.md` | Pointers to the configuration and, after proof, the verification route |
+
+For GitLab, the `## Agent skills` block points authors to [pr](https://aihero.dev/skills-pr) for merge request descriptions. This is separate from whether external merge requests enter the triage queue, which stays off by default.
 
 Setup records the domain-doc layout; [domain-modeling](https://aihero.dev/skills-domain-modeling) creates `GLOSSARY.md` and ADRs lazily when terms and decisions resolve. Their absence immediately after setup is normal.
 

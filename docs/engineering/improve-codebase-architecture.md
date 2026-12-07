@@ -48,7 +48,7 @@ It speaks in the shared design vocabulary (**module**, **interface**, **depth**,
 
 The output is a browser-ready file at `<tmpdir>/architecture-review-<timestamp>.html`; the agent opens it and tells you its absolute path. Each candidate is a card with the files involved, the friction, a plain-English solution, the benefit in terms of locality and leverage, a before/after diagram, and a `Strong` / `Worth exploring` / `Speculative` badge. It closes with the one it would tackle first. A candidate that contradicts an ADR must say which decision it reopens and why the friction warrants it.
 
-The report is a survey, not permission to refactor. The agent waits for you to choose a candidate before proposing interfaces. Picking one starts [grilling](https://aihero.dev/skills-grilling) about constraints, seams, and which tests survive. That conversation may update the glossary or record an ADR, but it does not change application code. Take a settled redesign into [to-spec](https://aihero.dev/skills-to-spec) and the normal build flow.
+The report is a survey, not permission to refactor. The agent waits for you to choose a candidate before proposing interfaces. It loads [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) before discussing constraints, seams, and which tests survive. That puts the glossary and ADR criteria in scope from the first decision. The conversation does not change application code. Take a settled redesign into [to-spec](https://aihero.dev/skills-to-spec) and the normal build flow.
 
 ## Common questions
 
@@ -94,7 +94,7 @@ There is no good answer shipped with the skill. The recurring request is for a `
 - Each card identifies files, shows a before/after, and explains locality, leverage, and the effect on tests.
 - The report arrives before an interview, and the agent waits for you to choose a candidate.
 - It proposes a deepening rather than changing application code; later glossary and ADR edits capture the decisions.
-- Rejecting a candidate for a lasting, non-obvious reason prompts an ADR offer, not another attempt to sell the same idea.
+- A rejected candidate prompts an ADR offer only if the reason matters to future reviews and the decision is hard to reverse, surprising without context, and a real trade-off.
 
 ## Where it fits
 

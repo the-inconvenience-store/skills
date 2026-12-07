@@ -45,7 +45,7 @@ Everything lands on one branch. Each implementer:
 
 Small coupled tickets meet the same implementation, checking, commit, and ticket-resolution requirements inline on the integration branch. A merger subagent is used only when integration work itself justifies delegation.
 
-Whether a pull request exists at all is the tracker's call. If your tracker closes work through PRs, or you ask for one, a draft PR opens after the first ticket lands on the integration branch and is marked ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+If your tracker closes work through PRs, or you ask for one, a draft PR opens after the first ticket lands. After verification passes, [pr](https://aihero.dev/skills-pr) replaces the provisional body with the landed changes and evidence, preserving closing references. The PR is marked ready only after it has the verified branch tip and final body. Without a PR, the run resolves tickets according to your tracker, including local markdown.
 
 Implementers talk to the orchestrator through **context pointers** (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries, which keeps each subagent's prompt small and the orchestrator's window free for the graph. Every subagent starts with a fresh context window, so it carries nothing in but those pointers.
 
@@ -93,7 +93,7 @@ A worktree holds the tracked checkout, not the gitignored fixtures, local databa
 - Each implementer incorporates the integration tip and runs the full suite before handoff, rather than leaving integration surprises to the merger.
 - The final report names a `verify` verdict and what it observed on the real surface.
 - Accepted review findings are fixed once, affected checks rerun, and implementer worktrees cleaned up at close-out.
-- The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
+- When a draft PR is marked ready, its body already describes the verified work and retains the closing references.
 
 ## Where it fits
 

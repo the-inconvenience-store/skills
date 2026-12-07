@@ -34,6 +34,12 @@ The mode opens one playbook at a time. A feature, a refactor, and a bug fix have
 
 The PR and worktree playbooks ship read-only helpers. The PR helper needs an authenticated GitHub CLI. The worktree helper needs Git and a local integration ref. Neither publishes, merges, or removes anything.
 
+### Workflow evaluation
+
+When you ask the mode to compare agent workflows, it sets pass and adoption criteria before testing the change against an unchanged baseline. Mechanical edits get a focused check instead of a full evaluation. The mode starts with objective checks and adds controls only when they could change the recommendation.
+
+The report accounts for dropped runs and says when the evidence cannot distinguish a real difference from noise. When the comparison depends on what an agent did, it uses observed tool calls or authorized transcripts scoped to those runs, rather than taking the agent's word for it.
+
 ## Common questions
 
 **Does it stay on for the whole chat?**
