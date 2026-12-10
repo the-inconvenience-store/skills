@@ -29,4 +29,4 @@ Format a round like so:
 
 Word each question so "yes" accepts your recommended answer.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+The interview is ready to close when every branch has been visited and every fact needed to settle it has been checked. An empty frontier is not enough: if a fact cannot be established, name it and leave the affected branch open. Do not act until the user confirms you have reached a shared understanding.

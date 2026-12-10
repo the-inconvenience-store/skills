@@ -57,7 +57,7 @@ The output is inspectable repository guidance, not a global preferences store:
 | `docs/agents/triage-labels.md` | Label vocabulary, only when `triage` is installed |
 | One `## Agent skills` block in `CLAUDE.md` or `AGENTS.md` | Pointers to the configuration and, after proof, the verification route |
 
-For GitLab, the `## Agent skills` block points authors to [pr](https://aihero.dev/skills-pr) for merge request descriptions. This is separate from whether external merge requests enter the triage queue, which stays off by default.
+For GitLab, the `## Agent skills` block points authors to [pr](https://aihero.dev/skills-pr) for merge request descriptions. That is separate from triage: external GitHub pull requests and GitLab merge requests stay out of the queue unless you enable the request-surface flag in `docs/agents/issue-tracker.md`.
 
 Setup records the domain-doc layout; [domain-modeling](https://aihero.dev/skills-domain-modeling) creates `GLOSSARY.md` and ADRs lazily when terms and decisions resolve. Their absence immediately after setup is normal.
 

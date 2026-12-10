@@ -12,9 +12,9 @@ npx skills update implement-spec
 
 ## What it does
 
-`implement-spec` takes a spec and its tickets and lands the whole thing in one run. The orchestrating agent delegates substantive independent tickets to implementer subagents in their own git worktrees, handles small coupled tickets inline, and lands everything on a single **integration branch**. It runs [code-review](https://aihero.dev/skills-code-review) over the result, proves it with [verify](https://aihero.dev/skills-verify), and resolves the tickets.
+`implement-spec` lands a spec and its tickets in one run. The orchestrator delegates all hands-on work, from ticket implementation and debugging through merging and verification. Each ticket gets a fresh implementer in its own git worktree, and everything lands on one **integration branch**.
 
-It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed. Independent substantive work runs in parallel when that repays coordination cost; multiple files alone do not justify extra workers. The graph's shape, not its order on the tracker, sets the pace.
+It reads the tickets as a **task graph**, not a list. Blocking edges define the **frontier**: the tickets whose blockers have landed. Those tickets can run in parallel; merges into the integration branch happen one at a time.
 
 ## When to reach for it
 
@@ -30,7 +30,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [bootstrap-skills](https://aihero.dev/skills-bootstrap-skills) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. Without edges the graph is flat and every ticket appears ready, so the agent still checks whether work is independent and substantive enough to delegate.
+- **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. A missing edge makes a dependent ticket look ready too early.
 - **A harness that runs subagents in the background and gives each one a git worktree.** The concurrency is the point; a harness that runs subagents one at a time gets a slower `implement`.
 - **The runtime inputs the work needs.** A worktree does not bring across gitignored fixtures, local databases, or credentials. Identify those inputs before dispatching tickets; a skipped test is not evidence that its behavior passed.
 
@@ -43,9 +43,9 @@ Everything lands on one branch. Each implementer:
 3. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time, committing as it goes,
 4. merges the integration branch tip into its own branch and runs the full test suite before reporting done, so landing it is a fast-forward.
 
-Small coupled tickets meet the same implementation, checking, commit, and ticket-resolution requirements inline on the integration branch. A merger subagent is used only when integration work itself justifies delegation.
+A merger subagent lands completed tickets one at a time. After the last ticket lands, the orchestrator runs [code-review](https://aihero.dev/skills-code-review) once, sends accepted findings to one implementer, and assigns final proof to a [verify](https://aihero.dev/skills-verify) subagent.
 
-If your tracker closes work through PRs, or you ask for one, a draft PR opens after the first ticket lands. After verification passes, [pr](https://aihero.dev/skills-pr) replaces the provisional body with the landed changes and evidence, preserving closing references. The PR is marked ready only after it has the verified branch tip and final body. Without a PR, the run resolves tickets according to your tracker, including local markdown.
+If your tracker closes work through PRs, or you ask for one, a draft PR opens after the first ticket lands. Once verification passes, a closeout subagent uses [pr](https://aihero.dev/skills-pr) to save the final body and preserve closing references. It also posts the full original Standards and Spec reports as separate comments. These are the **pre-fix reports**, so they can include findings already addressed or not accepted. The PR stays in draft until it contains the verified tip, final body, and both comments. Without a PR, the subagent resolves tickets through your tracker and posts no review comments.
 
 Implementers talk to the orchestrator through **context pointers** (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries, which keeps each subagent's prompt small and the orchestrator's window free for the graph. Every subagent starts with a fresh context window, so it carries nothing in but those pointers.
 
@@ -63,11 +63,11 @@ No. The goal is the integration branch. A PR opens only when the configured trac
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Both come from `code-review` running outside the one slot the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed; run it mid-run and every unbuilt ticket reads as a failure, the agent sets about building it, and that triggers another review. At the end, the skill runs `code-review` once and gives accepted findings to one integration owner: small coupled fixes stay inline, while substantive independent work may use one fix subagent. Only affected checks rerun before verification. If you still see a second broad review start, tell it to stop. Expect that first review to find real problems: the run's output is a draft that the review finishes, not something to ship on its own.
+`code-review` compares the branch against the whole spec. If it runs before every ticket has landed, unbuilt tickets appear to be failures. The skill reviews once at the end, delegates all accepted fixes to one implementer, and reruns affected checks before final verification. It does not start a second broad review.
 
 **Does it run the same disciplines as `implement`?**
 
-Yes. The orchestrator selects `engineering-principles` for the spec and task graph and saves relevant constraints, rationale, and reference pointers. Each implementer reuses those constraints for its own ticket, reads missing or additional guidance, builds with `tdd`, and commits with Conventional Commit messages. After the review and accepted fixes, the orchestrator runs `verify` against the integration branch and reports an `INCONCLUSIVE` verdict as a gap rather than as done. Pin seams in the spec or tickets before dispatch: fresh implementers need that agreement as an input, not a product discussion repeated independently in each worktree.
+Yes. The orchestrator selects `engineering-principles` for the spec and task graph and saves relevant constraints, rationale, and reference pointers. Each implementer reuses those constraints for its ticket, reads missing guidance, builds with `tdd`, and commits with Conventional Commit messages. The verification subagent reports `INCONCLUSIVE` as a gap rather than as done. Pin seams in the spec or tickets before dispatch: each fresh implementer needs that agreement as an input.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 
@@ -87,13 +87,13 @@ A worktree holds the tracked checkout, not the gitignored fixtures, local databa
 
 ## It's working if
 
-- Substantive independent tickets run concurrently when the graph allows; small coupled edits stay inline.
+- Every ready ticket goes to its own implementer, even when the change is small. The orchestrator coordinates rather than editing or debugging.
 - A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Each implementer incorporates the integration tip and runs the full suite before handoff, rather than leaving integration surprises to the merger.
 - The final report names a `verify` verdict and what it observed on the real surface.
 - Accepted review findings are fixed once, affected checks rerun, and implementer worktrees cleaned up at close-out.
-- When a draft PR is marked ready, its body already describes the verified work and retains the closing references.
+- Before the draft PR is marked ready, it has the verified tip, closing references in the final body, and separate comments with both pre-fix reports.
 
 ## Where it fits
 

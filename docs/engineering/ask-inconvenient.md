@@ -62,7 +62,7 @@ The main flow branches when a question needs a runnable [prototype](https://aihe
 
 After implementation, [ship](https://aihero.dev/skills-ship) takes the working branch through rebase, conflict resolution, verification, commit, and push to an open PR. It uses [pr](https://aihero.dev/skills-pr) for the body and leaves merging to you.
 
-The shared engineering-principle layer reuses relevant guidance across workflows in the same context and revisits selection for new material decisions. Parallel implementation delegates substantive independent slices, while small coupled edits stay inline.
+The shared engineering-principle layer reuses relevant guidance across workflows in the same context and revisits selection for new material decisions. [Implement](https://aihero.dev/skills-implement) can keep small coupled edits inline; [implement-spec](https://aihero.dev/skills-implement-spec) delegates all hands-on work.
 
 ## Phase boundaries
 

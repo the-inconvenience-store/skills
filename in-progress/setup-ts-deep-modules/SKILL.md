@@ -28,7 +28,7 @@ Four rules, all `error`:
 1. **Entry-point boundary**: code outside a package (app code or another package) may import only that package's entry points (its root files), never anything in its subfolders.
 2. **Intra-package freedom**: a package's own files import each other freely.
 3. **Tests through the entry points**: files under `<pkg>/tests/` may import any package's entry points and their own `tests/` fixtures, but never any package's subfolder internals (not even their own). Integration tests across packages are fine; deep imports are not.
-4. **No cycles**: no dependency cycles.
+4. **No runtime cycles**: type-only imports must respect the boundaries above, but do not count as runtime edges for cycle detection.
 
 **Entry points, not a barrel.** Because the public surface is *every* root file, a package can expose several small entry points (`index.ts`, `client.ts`, `server.ts`) instead of funnelling everything through one giant `index.ts`. Barrel files that re-export a whole subtree are discouraged; keep entry points small and hide implementation in subfolders.
 
@@ -80,11 +80,13 @@ Tell the user this is a starter template to copy or delete.
 
 This is the completion criterion for the whole skill: a config that doesn't fail on a violation is worthless.
 
-1. Run `lint:boundaries`. It must **pass** on the clean example.
-2. Temporarily add a deep import to `tests/example.test.ts` (e.g. `import { thing } from "../lib/impl"`). Run `lint:boundaries` again; it must **fail** with `tests-through-entrypoints`.
-3. Revert the deep import. Run once more, and it must **pass**.
+1. Run `lint:boundaries`. It must **pass** on the clean example and report that it scanned modules.
+2. Temporarily add a deep import to `tests/example.test.ts` (e.g. `import { thing } from "../lib/impl"`). The check must **fail** with `tests-through-entrypoints`. Replace it with an `import type` of a type exported from the same internal file. The same rule must fail.
+3. Revert the deep import. The check must **pass** again.
 
-**Done when:** you have observed a pass, then a fail on the deep import, then a pass again. If step 2 does not fail, the rules are not wired correctly, so fix before finishing.
+If dependency-cruiser reports zero modules, the check has not proved anything. Confirm the scan path contains TypeScript sources and use the installed CLI's `depcruise --info` to check TypeScript support.
+
+**Done when:** the clean example passes with a nonzero scan, both deep imports fail for the stated rule, and the restored example passes.
 
 ### 7. Document the convention
 
