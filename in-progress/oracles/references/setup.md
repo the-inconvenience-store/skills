@@ -4,7 +4,7 @@ Use **minimal setup** to run the first oracle. Use **adoption** when the user re
 
 ## 1. Find the owning package
 
-Identify the module that owns the behavior, its test runner, toolchain versions, dependency policy, and the existing commands for tests, checks, and CI. Find the smallest scope that reaches the intended entry point. Select the adapter for the production language, not the language of the driver: [TypeScript](typescript.md) or [Go](go.md). In a mixed stack, make the test and mutation scopes explicit.
+Identify the module that owns the behavior, its test runner, toolchain versions, dependency policy, and the existing commands for tests, checks, and CI. Find the smallest scope that reaches the intended entry point. Select the adapter for the production language, not the language of the driver: [TypeScript](typescript.md), [Go](go.md), or [.NET](dotnet.md). In a mixed stack, make the test and mutation scopes explicit.
 
 Done when there is a named module, intended test placement, and a plan for the baseline, replay, and mutation commands.
 
@@ -12,7 +12,7 @@ Done when there is a named module, intended test placement, and a plan for the b
 
 Reuse compatible project-local tools. Add only missing dependencies and config needed for the intended oracle in the owning package. Keep the existing suite and runtime versions intact. If the required tool would force an upgrade of the project's runner or compiler, present the isolated option and the compatibility limit. Avoid global installs, CI changes, and repository instruction edits in this mode.
 
-For TypeScript, check the selected TanStack release's peer requirements and ensure the Vitest config selects the intended file without replacing the project's other test paths. For Go, place the oracle in an appropriate `_test.go` file and keep the generator in the owning module. Pin tooling through the project's existing mechanism. Mutation tools need only be available where the mutation run executes.
+For TypeScript, check the selected TanStack release's peer requirements and ensure the Vitest config selects the intended file without replacing the project's other test paths. For Go, place the oracle in an appropriate `_test.go` file and keep the generator in the owning module. For .NET, add the compatible FsCheck xUnit integration to the owning test project and pin `dotnet-stryker` in a repository-local tool manifest. Pin tooling through the project's existing mechanism. Mutation tools need only be available where the mutation run executes.
 
 Done when the intended test is discovered and runs against real code. Return to [Design](design.md) for baseline and sensitivity. Missing setup is not a product failure.
 
