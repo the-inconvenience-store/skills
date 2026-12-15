@@ -94,6 +94,8 @@ Lessons should be designed around a skill the user is going to learn. The knowle
 
 Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
 
+Only cite URLs you have opened this session.
+
 For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
 
 ## Skills
@@ -107,7 +109,11 @@ For skill acquisition, difficulty is the tool. Effortful retrieval is what build
 
 Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
 
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Vary which position holds the correct answer across questions. Don't give the user any clues about the answer through formatting or order.
+For quizzes, each answer should be exactly the same number of words (and characters, if possible). Don't give the user any clues about the answer through formatting.
+
+Use a reusable quiz component in `./assets/` that shuffles answer options at runtime, rather than relying on authored positions. Shuffle once per attempt and keep that order while the learner answers and reads feedback. Keep correctness and explanations attached to stable answer identities, not display positions. Preserve any meaningful order within an answer, such as the steps in a sequence.
+
+Before handing over a lesson with quizzes, exercise the component with the correct answer in each possible display position. Confirm that correct and incorrect selections receive their matching feedback and that answering does not reshuffle the options.
 
 ## Acquiring Wisdom
 

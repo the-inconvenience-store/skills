@@ -22,6 +22,8 @@ You invoke this by typing `/grill-me`; the agent won't reach for it on its own.
 
 Reach for it when an idea is worth taking seriously but still has unresolved decisions. It needs no repository, and the subject need not be software.
 
+For a new idea, start a fresh conversation rather than asking the agent to defend a plan it already wrote. Once the interview has built useful context, keep it for the spec.
+
 | What you need | Reach for |
 | --- | --- |
 | A portable interview that writes no files | `grill-me` |
@@ -35,7 +37,11 @@ The session walks the plan as a tree of decisions, resolving dependencies betwee
 
 `grill-me` is **stateless**: it writes nothing and leaves no workspace behind. It runs anywhere, and the only artifact is the sharpened understanding in the conversation itself. That is the deliberate contrast with [grill-with-docs](https://aihero.dev/skills-grill-with-docs), which captures the same interview as durable ADRs and a glossary.
 
-You own the scope. Push back when a recommendation is wrong, say when the conversation drifts, and answer "I don't know" rather than nodding along. If a question needs a working example to settle it, prototype instead of spending more rounds guessing.
+## Steer the conversation
+
+You own the scope. Push back when a recommendation is wrong, ask for the reasoning when it is unclear, and say when the conversation drifts. Agreeing with every recommendation leaves you with the agent's plan, not necessarily one you understand or can defend. "I don't know" is useful evidence, not a failed answer.
+
+Some questions are **ungrillable**: talking cannot tell you whether one long form feels better than three pages, or whether an interaction feels right. Use [prototype](https://aihero.dev/skills-prototype) to build something you can judge, then bring the answer back. More rounds of guessing do not replace that experience.
 
 ## Prerequisites
 

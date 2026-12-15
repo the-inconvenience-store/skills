@@ -48,7 +48,9 @@ Each new test has a **proof obligation**: a contract, a plausible regression, an
 
 Property-based tests are optional. The agent uses generated inputs when a contract such as round-trip fidelity or idempotency could break in ways a small table of examples would miss. Default runs stay bounded, and failures can be replayed. In Go, seed and regression cases still run under `go test -race`; longer fuzzing runs separately on a time budget. A passing run is test evidence, not a [formal proof](https://aihero.dev/skills-formal-verify).
 
-Mocks belong at system boundaries, such as external APIs, time or randomness, not around your own modules. Refactoring is outside the red-green loop and belongs to [code-review](https://aihero.dev/skills-code-review).
+Mocks belong at system boundaries, such as external APIs, time or randomness, not around your own modules. Their behavior must match recorded responses, dependency documentation/types, or contract tests. This prevents **mock drift**, where tests pass against behavior the dependency never provides. It is separate from **manufactured proof**: even a realistic fixture must not supply the outcome production is supposed to produce.
+
+Refactoring is outside the red-green loop and belongs to [code-review](https://aihero.dev/skills-code-review).
 
 ## Common questions
 

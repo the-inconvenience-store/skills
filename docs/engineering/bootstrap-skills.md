@@ -46,7 +46,7 @@ It leads each with a recommended answer you can accept in a word, and skips what
 
 - **Issue tracker**: proposes Beads when it finds `.beads/`; otherwise it follows your `git remote`. For GitHub or GitLab without a matching remote, it asks for the URL, wires it up, and stops if `gh repo view` / `glab repo view` still cannot see the project.
 - **Triage labels**: asked only if the `triage` skill is installed, and then just: keep the default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`)? Say no only if your tracker already uses other names, so `triage` applies real ones instead of creating duplicates. Setup then checks which of the agreed strings your tracker actually has and offers to create the missing ones, since `triage-labels.md` is only a mapping and writing it creates nothing.
-- **Domain docs**: defaults to one root `GLOSSARY.md` and `docs/adr/`. Setup offers a `GLOSSARY-MAP.md` only when it finds multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), each with its own domain model and language. A monorepo can share one language, and a single package can span several contexts. If setup finds legacy `CONTEXT.md` or `CONTEXT-MAP.md` files, it offers to rename them and update `docs/agents/domain.md`.
+- **Domain docs**: defaults to one root `GLOSSARY.md` and `docs/adr/`. Setup offers a `GLOSSARY-MAP.md` only when it finds multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), each with its own domain model and language. A monorepo can share one language, and a single package can span several contexts. If setup finds legacy `CONTEXT.md` or `CONTEXT-MAP.md` files, it offers to rename them and update `docs/agents/domain.md` only after checking that they contain domain terms or a map of domain glossaries. Unrelated agent context files stay in place.
 
 The output is inspectable repository guidance, not a global preferences store:
 
@@ -82,6 +82,8 @@ Upstream's answer, asked directly after v1.1, was yes. The skill's own closing m
 **It wrote to `CLAUDE.md`, but I'm on Codex.**
 
 Known gap, still open. The file-selection rule is "edit `CLAUDE.md` if it exists, else `AGENTS.md`": it checks which file exists, not which [harness](https://www.aihero.dev/ai-coding-dictionary/harness) is running. A repo with a `CLAUDE.md` left over from Claude Code will get its `## Agent skills` block somewhere Codex never reads. Two workarounds are in circulation: move the block to `AGENTS.md` by hand, or keep `AGENTS.md` canonical and make `CLAUDE.md` a one-line pointer at it. If neither file exists, the skill asks you which to create rather than picking, which has confused people who expected it to just decide. For repos shared across harnesses, that question includes two symlinked choices: `AGENTS.md` with `CLAUDE.md` linked to it, or `CLAUDE.md` with `AGENTS.md` linked to it, so both harnesses read the same file.
+
+When the selected instruction file is already a symlink, setup edits its target and leaves the link intact.
 
 **It didn't create my triage labels.**
 
