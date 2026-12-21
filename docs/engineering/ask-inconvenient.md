@@ -50,7 +50,7 @@ Local development installs also expose the WIP standalone [clean-copy](https://g
 
 The user-invoked WIP [prune-tests](https://github.com/the-inconvenience-store/skills/tree/main/in-progress/prune-tests) is also available in local development installs for removing redundant or behavior-free tests while preserving independent contracts. It is not included in the plugin.
 
-For a long-running goal that needs fresh workers and a dated wiki, local development installs expose the user-invoked [chief-of-staff draft](https://github.com/the-inconvenience-store/skills/tree/main/in-progress/chief-of-staff). It is not included in the plugin.
+For a long-running goal that needs fresh workers and a dated wiki, local development installs expose the user-invoked [ea draft](https://github.com/the-inconvenience-store/skills/tree/main/in-progress/ea), an executive assistant you hand work to. It is not included in the plugin.
 
 ## Flows, not just skills
 

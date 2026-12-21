@@ -60,7 +60,7 @@ Every ticket carries a `wayfinder:<type>` label. **HITL** means a live human exc
 | `research` | AFK | An outside fact, investigated by a [research](https://aihero.dev/skills-research) subagent on a `research/<name>` branch, linked from the ticket |
 | `task` | Either | Manual work that unblocks a decision, such as provisioning access or moving data so its shape can be inspected |
 
-A HITL ticket is not resolved by the agent answering for you or choosing its favorite prototype. A `task` earns its place by unblocking a decision, not by delivering a slice of the product. Research is the exception to one ticket per session and can run in parallel.
+A HITL ticket is not resolved by the agent answering for you or choosing its favorite prototype. A `task` earns its place by unblocking a decision, not by delivering a slice of the product. Research is the exception to one ticket per session and can run in parallel, but every research ticket blocks a grilling ticket where you discuss its findings, so a finding is never recorded as a decision you didn't make.
 
 ## Common questions
 
@@ -101,6 +101,7 @@ It is this skill, renamed to `wayfinder` in v1.1 and invoked as `/wayfinder`. "D
 - A working session claims and resolves **at most one ticket** (research excepted), records a resolution comment, closes the ticket, and appends a one-line pointer to *Decisions so far*.
 - If the opening grill surfaces **no fog**, it stops and tells you the journey is small enough to skip the map.
 - Graduated fog leaves *Not yet specified*; decision detail stays in its ticket rather than being copied into the map.
+- When the frontier runs dry, it asks you how to turn what remains in *Not yet specified* into tickets. The map isn't done until that section is empty.
 - The cleared map hands off toward a spec, not silently into production code.
 
 ## Where it fits

@@ -55,9 +55,9 @@
       "reason": "Adopted from upstream v1.3.0"
     },
     {
-      "upstream": "skills/in-progress/chief-of-staff",
-      "local": "in-progress/chief-of-staff",
-      "reason": "Adopted upstream draft"
+      "upstream": "skills/in-progress/ea",
+      "local": "in-progress/ea",
+      "reason": "Adopted upstream draft; renamed from chief-of-staff with upstream"
     },
     {
       "upstream": "skills/in-progress/software-factory",

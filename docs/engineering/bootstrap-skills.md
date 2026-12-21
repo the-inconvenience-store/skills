@@ -83,7 +83,7 @@ Upstream's answer, asked directly after v1.1, was yes. The skill's own closing m
 
 Known gap, still open. The file-selection rule is "edit `CLAUDE.md` if it exists, else `AGENTS.md`": it checks which file exists, not which [harness](https://www.aihero.dev/ai-coding-dictionary/harness) is running. A repo with a `CLAUDE.md` left over from Claude Code will get its `## Agent skills` block somewhere Codex never reads. Two workarounds are in circulation: move the block to `AGENTS.md` by hand, or keep `AGENTS.md` canonical and make `CLAUDE.md` a one-line pointer at it. If neither file exists, the skill asks you which to create rather than picking, which has confused people who expected it to just decide. For repos shared across harnesses, that question includes two symlinked choices: `AGENTS.md` with `CLAUDE.md` linked to it, or `CLAUDE.md` with `AGENTS.md` linked to it, so both harnesses read the same file.
 
-When the selected instruction file is already a symlink, setup edits its target and leaves the link intact.
+When the selected instruction file is already a symlink, setup edits its target and leaves the link intact, but only when the target is inside the repository. A link that points outside the repo (a shared global `CLAUDE.md`, say) makes it stop and ask before writing.
 
 **It didn't create my triage labels.**
 

@@ -65,7 +65,7 @@ Not mid-run. There is no back button: the stages run forward, and a wrong answer
 
 **Does it know what I've already set up?**
 
-Partly, and less than the launch reactions assumed. It reads the repo before it asks (your `.env` files, `docker-compose`, framework config, the `secrets.*` references in CI), so it scopes to values that are genuinely missing rather than starting from zero the way a README does. What it doesn't do is check the third-party service. If a key exists in your `.env` the wizard offers it back and Enter keeps it; if you already created the Stripe account but never saved the key, the wizard still sends you to the dashboard for it.
+Partly, and less than the launch reactions assumed. It reads the repo before it asks (your `.env` files, `docker-compose`, framework config, the `secrets.*` references in CI), so it scopes to values that are genuinely missing rather than starting from zero the way a README does. What it doesn't do is check the third-party service. If a key exists in your `.env` the wizard offers it back and Enter keeps it. A saved value it can't safely read back (a double-quoted value containing `\`, `$` or `"`) is never kept or blanked: the wizard warns and asks you to type it again. If you already created the Stripe account but never saved the key, the wizard still sends you to the dashboard for it.
 
 **Why does ShellCheck report `SC1087` near “Enter keeps current”?**
 

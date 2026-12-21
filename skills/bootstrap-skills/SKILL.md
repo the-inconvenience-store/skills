@@ -99,7 +99,7 @@ Let them edit before writing.
 
 Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
 
-If the chosen file is a symlink, edit its target and preserve the link.
+If the chosen file is a symlink, resolve it first. Edit the target and preserve the link only when the target is inside the repository; otherwise stop and ask the user before writing, because the edit would change a file outside the repo.
 
 If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 
