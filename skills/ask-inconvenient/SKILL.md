@@ -22,6 +22,7 @@ Route a named intent directly. If two routes would lead to materially different 
 | Improve an already scoped task prompt before sending it | `/sharpen`. Use `/reframe` instead if the problem itself is unclear. |
 | Check whether you understood their ask | Offer the prompt: “Restate my goal, the problem, and what is still ambiguous. Do not start the work.” |
 | See what a change might break elsewhere | `/blast-radius`. For Standards and Spec review use `/code-review`; for evidence that the changed path works use `/verify`. |
+| Find what a change can leave out before committing or during review | `/unnecessary-code`. |
 | Catch up on this chat and see what still needs their decision | `/ketchup`. For one confusing reply use `/wait-what`; for a fresh agent to take over use `/handoff`. |
 | Reconstruct where recent work on a topic stands across chats and project records | `/recall`. Use `/ketchup` for this chat alone or `/handoff` to package context already in hand. |
 | Record consequential decisions and their evidence during authorized work | `/show-me-your-work`. Use `/why` to reconstruct rationale after the fact. |

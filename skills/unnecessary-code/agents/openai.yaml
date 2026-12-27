@@ -1,0 +1,3 @@
+interface:
+  display_name: "Unnecessary Code"
+  short_description: "Find what a change can safely leave out"

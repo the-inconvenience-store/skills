@@ -223,6 +223,7 @@ Skills for daily code work.
 - **[how](./skills/how/SKILL.md)**: Trace how a subsystem works today and where its responsibilities live.
 - **[why](./skills/why/SKILL.md)**: Explain a decision from the historical record, separating documented rationale from inference.
 - **[blast-radius](./skills/blast-radius/SKILL.md)**: Find what a change might break beyond the diff and check the assumption that makes it safe.
+- **[unnecessary-code](./skills/unnecessary-code/SKILL.md)**: Find what a change can leave out. Search the repository for existing solutions and try to prove each candidate necessary first.
 - **[pr](./skills/pr/SKILL.md)**: Shape a PR body that's fast to review: the smallest visual that makes the change clear, before/after evidence that it works, and a one-way or two-way door call with its blast radius.
 - **[technical-writing](./skills/technical-writing/SKILL.md)**: Structure human-facing engineering docs around what the reader needs to learn, do, look up, or understand.
 - **[wizard](./skills/wizard/SKILL.md)**: Generate an interactive bash wizard for setup steps only a human can perform, such as credentials, dashboards, migrations, and cutovers.

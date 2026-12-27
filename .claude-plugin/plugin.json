@@ -52,6 +52,7 @@
     "./skills/how",
     "./skills/why",
     "./skills/blast-radius",
+    "./skills/unnecessary-code",
     "./skills/grill-me",
     "./skills/grilling",
     "./skills/handoff",
