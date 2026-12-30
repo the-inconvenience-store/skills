@@ -1,7 +1,7 @@
 {
   "upstream_url": "https://github.com/cursor/plugins.git",
   "upstream_ref": "refs/heads/main",
-  "reviewed": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+  "reviewed": "af458a9b16b38f5777f6961c27cd628910380dfa",
   "paths": {
     "pstack/skills/create-verification-skill/": ["skills/verify/references/create.md", "skills/verify/references/project-format.md"],
     "pstack/skills/maintain-verification-skill/SKILL.md": ["skills/verify/references/maintain.md"],

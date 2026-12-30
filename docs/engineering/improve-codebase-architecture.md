@@ -36,7 +36,7 @@ Reach for it as periodic maintenance, not as a refactor that runs itself.
 
 Run it in the project workspace. Existing `GLOSSARY.md` and ADRs inform the scan but are not required. The HTML report goes outside the repo; the later design conversation can update `GLOSSARY.md` or create an ADR through [domain-modeling](https://aihero.dev/skills-domain-modeling).
 
-The report's default Tailwind and Mermaid assets load from CDNs, so viewing it as intended requires network access. In a locked-down environment, ask for inline CSS and SVG instead.
+The report's default Tailwind and Mermaid assets load from CDNs, so viewing it as intended requires network access. Mermaid uses its default security settings: HTML in labels is encoded and diagram click actions are disabled. In a locked-down environment, ask for inline CSS and SVG instead.
 
 ## Deepening opportunities
 
